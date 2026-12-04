@@ -5,7 +5,7 @@ How Moji's prompts are stored, and — more importantly — what makes a prompt 
 ## Where content lives
 
 `packages/server/src/content/database/prompt-database.ts` is the **source of truth**: one curated
-array (`PROMPT_DATABASE`, ~1150 entries) that everything else derives from.
+array (`PROMPT_DATABASE`, ~1200 entries) that everything else derives from.
 
 - `content/seedData.ts` groups it into the selectable lobby packs.
 - `db/seedDatabase.ts` inserts/reconciles it into Postgres (`npm run db:seed`).

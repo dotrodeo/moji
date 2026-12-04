@@ -182,8 +182,10 @@ variants each; the variants are not decoration, they widen the vocabulary the bo
 human reaching for.
 
 The pack split (August 2026) went from 4 umbrellas to 17 packs, and added **Songs** (77) and
-**Toys & Board Games** (57) to broaden Pop Culture past Disney + superheroes. **Stage & Musicals**
-(26) is the thinnest against a full 8-player, 3-round table (24 distinct prompts);
+**Toys & Board Games** (57) to broaden Pop Culture past Disney + superheroes. The two thinnest
+packs were topped up in December 2026: **Stage & Musicals** 26 → 56 (Shakespeare, the big musicals,
+classic plays) and **Best Picture** 30 → 52, mostly winners already in Drama/Action Movies. Every
+pack now clears a full 8-player, 3-round table (24 distinct prompts) with room to spare;
 `content/packs.test.ts` fails if any pack drops under 24, so the fix when it trips is content, not a
 lower threshold.
 
@@ -194,7 +196,7 @@ and bare proper nouns with no imagery at all. Both halves fail, in opposite dire
 **A prompt can live in more than one pack (since November 2026).** The seeder keys a prompt by
 (pack, answer), so the same title in two packs is two rows, one per pack, with no join table. The
 four titles dropped in August for want of this (*Twister*, *Bohemian Rhapsody*, *My Little Pony*,
-*Care Bears*) can now be added to their second pack; that hasn't been done.
+*Care Bears*) were added to their second pack (Toys & Board Games, Songs) in December 2026.
 
 **Mixed pack mode is built** (`packMode`, see the pack-label invariant above). It solves *variety*
 — how much of the library a game touches — and leaves the serial playback loop untouched, so it is
