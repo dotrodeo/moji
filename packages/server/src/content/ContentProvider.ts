@@ -1,7 +1,7 @@
 /**
  * Loads approved prompt content into memory and deals balanced rounds.
  *
- * MVP strategy (design doc §6): load all approved prompts once at startup;
+ * Load all approved prompts once at startup;
  * dealing is then a fast in-memory pick. Falls back to the bundled seed set if
  * the database is empty/unavailable so the game still runs locally.
  */

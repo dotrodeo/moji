@@ -12,9 +12,6 @@ each other's.
 - [`docs/case-study-brief.md`](docs/case-study-brief.md) — a written-up tour of the project for
   external readers.
 
-Code comments cite sections of the original design doc (§3 state machine, §5 persistence, §6
-dealing, §7 rules & anti-cheat). That doc is lost; `CLAUDE.md` and the code are the record now.
-
 ## How it plays
 
 A host creates a room, everyone joins with a 5-character code or the `/r/CODE` link, and each round

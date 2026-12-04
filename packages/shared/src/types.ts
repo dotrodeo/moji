@@ -6,7 +6,10 @@
  * a clue's prompt/answer is never present in a non-author's payload.
  */
 
-/** Room lifecycle states. Mirrors the state machine in the design doc (§3). */
+/**
+ * Room lifecycle states, in play order. `Room` is the state machine that moves
+ * between them; ROUND_RESULTS loops back to ROUND_INTRO until the last round.
+ */
 export type GamePhase =
   | 'LOBBY'
   | 'ROUND_INTRO'

@@ -1,5 +1,5 @@
 /**
- * Guess-matching engine (design doc §7). Normalizes a guess and accepts it if
+ * Guess-matching engine. Normalizes a guess and accepts it if
  * it matches any accepted answer exactly or within a small edit distance (to
  * tolerate typos), while rejecting near-misses flagged as blocklisted.
  *

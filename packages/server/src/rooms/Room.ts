@@ -1,6 +1,6 @@
 /**
  * A single game room: authoritative state + the game state machine
- * (design doc §3). All mutations funnel through guarded command methods that
+ * (phases in `RoomState`, shared/types.ts). All mutations funnel through guarded command methods that
  * validate, mutate, bump `version`, and notify via hooks — there is no other
  * way to change room state, which keeps transitions race-free under the
  * per-room single-threaded event loop.
@@ -264,7 +264,8 @@ export class Room {
   }
 
   private migrateHost(): void {
-    // Promote the longest-connected active player (design doc §4). If nobody is
+    // Promote the longest-connected active player, the one most likely to still
+    // be at the table. If nobody is
     // connected right now, a disconnected human still takes it: their seat is
     // held for the grace period, and a room left pointing at a departed host
     // could never start or rematch again.
@@ -461,7 +462,7 @@ export class Room {
     }
 
     // Broadcast the guess. Correct guesses are blanked so the answer doesn't
-    // leak to players who are still guessing (anti-cheat §7).
+    // leak to players who are still guessing.
     const guess: PublicGuess = {
       id: nanoid(),
       guesserId: playerId,

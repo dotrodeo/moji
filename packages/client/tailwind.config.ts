@@ -1,7 +1,7 @@
 import type { Config } from 'tailwindcss';
 
 /**
- * "Retro Internet Party" design tokens (from the design handoff README).
+ * "Retro Internet Party" design tokens, documented in docs/design-system.md.
  * Y2K sticker aesthetic: chunky outlines + hard offset shadows, acid/neon
  * palette on dark grape-ink.
  */

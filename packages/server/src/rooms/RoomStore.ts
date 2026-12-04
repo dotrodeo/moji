@@ -1,5 +1,5 @@
 /**
- * RoomStore seam (design doc §4 / Appendix B): the one place rooms are looked
+ * RoomStore seam: the one place rooms are looked
  * up. It holds live Room objects, phase timers included, so it is not a
  * drop-in point for an external store like Redis: a Room's timers only run in
  * the process that holds it. Scaling past one process means routing each

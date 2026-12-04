@@ -2,9 +2,8 @@
  * Config-driven scoring. Pure and config-driven so the state machine never
  * hard-codes constants and so we can tune/A-B-test without touching game flow.
  *
- * Reconciled with the "Retro Internet Party" design handoff:
- *   - Guesser points are TIME-WEIGHTED (faster guess = more points), per the
- *     design ("+900 / 4.8s"), replacing the earlier rank-based model.
+ *   - Guesser points are TIME-WEIGHTED (faster guess = more points), so the
+ *     UI can show "+900 / 4.8s". This replaced an earlier rank-based model.
  *   - Author points are TIME-WEIGHTED PER SOLVER: every solve pays, and a solve
  *     that took a while pays more than an instant one. See `authorPoints`.
  */

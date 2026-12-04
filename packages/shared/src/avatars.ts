@@ -1,5 +1,5 @@
 /**
- * Avatar emoji a player can pick at Join (design handoff §2). Shared so the
+ * Avatar emoji a player can pick on the Join screen. Shared so the
  * server can accept exactly this set: an avatar is stored and sent to every
  * player in the room, so anything else (an object, a megabyte of text) would
  * be broadcast to all of them.

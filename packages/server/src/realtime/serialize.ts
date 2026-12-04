@@ -1,5 +1,5 @@
 /**
- * Role-filtered serializer (design doc §4/§7 + Appendix B). THE backbone of
+ * Role-filtered serializer. THE backbone of
  * anti-cheat: it guarantees secret data (your own prompt, a clue's answer
  * before it resolves) is physically absent from payloads sent to clients that
  * aren't entitled to it. Pure function over a snapshot so it can be unit-tested

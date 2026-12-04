@@ -1,5 +1,5 @@
 /**
- * Best-effort persistence of completed games (design doc §5). Live play never
+ * Best-effort persistence of completed games. Live play never
  * touches Postgres; we write a durable record only when a game finishes. A DB
  * outage must not break gameplay, so callers treat this as fire-and-forget.
  */

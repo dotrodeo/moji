@@ -1,5 +1,5 @@
 /**
- * Shared "sticker" UI primitives (design handoff §"sticker treatment").
+ * Shared "sticker" UI primitives (docs/design-system.md, "Elevation: sticker shadows").
  * Chunky outline + hard offset shadow; hover lifts, press sinks.
  */
 import type { ButtonHTMLAttributes, ReactNode } from 'react';

@@ -210,11 +210,11 @@ loop is ~35s per player per round, so an 8-player game runs about 18 minutes.
 
 ## Known gap
 
-Code comments cite sections of the original design doc (§3 state machine, §5 persistence, §6
-dealing, §7 rules & anti-cheat). That doc, `i-want-to-build-dazzling-lemon.md`, is **lost** (checked
-November 2026) — there is no copy to recover. Treat a `§n` reference as a pointer to the topic, and
-this file plus the code as the authority. When you touch code with one, replace it with the actual
-reasoning if it isn't obvious.
+The original design doc (`i-want-to-build-dazzling-lemon.md`) and the original design handoff are
+**lost** (checked November 2026); there is no copy to recover. This file, `docs/design-system.md`
+and the code are the authority. Code comments used to cite the doc's sections (`§3`, `§7`…); those
+were replaced with the reasoning itself in v1.3.0 (December 2026). Don't add new citations to
+either lost document.
 
 ## Public exposure
 
@@ -247,6 +247,10 @@ of friends.
   `@esbuild-kit/*` → `esbuild` chain. The esbuild advisory covers its dev server, which drizzle-kit
   never starts, and drizzle-kit is a dev-only tool run by hand. npm's suggested "fix" is a downgrade
   to drizzle-kit 0.18. Revisit when drizzle-kit 1.0 is stable. `npm audit --omit=dev` must stay at 0.
+- **`ws` is pinned by an npm override** (`package.json` → `overrides`, since v1.3.0).
+  `engine.io-client` 6.6.8, the latest, still asks for `ws ~8.21`, which carries a high-severity
+  advisory fixed in 8.22.3; the override lifts the whole tree to the patched line. Drop it once
+  `engine.io-client` widens its range (`npm ls ws` stays clean without it).
 - **Every production deploy is a release.**
   1. Bump `version` in the root `package.json` in the PR (semver), using `npm version X.Y.Z
      --no-git-tag-version --workspaces=false` so the lockfile follows.
