@@ -97,9 +97,11 @@ Break these only on purpose.
 - **The server rewrites the HTML shell before serving it.** A room link pasted into a group chat
   is this game's only marketing surface, so `/r/:code` stamps live Open Graph tags (including the
   player count) into `index.html` via `server/src/realtime/og.ts`, and `/` gets origin-corrected
-  ones. Two things this depends on, both easy to undo by accident: `express.static` is mounted with
-  `index: false` (otherwise `/` is answered by the static file and never reaches the handler), and
-  the `/r/:code` route is registered *before* the `app.get('*')` catch-all. `og:url`/`og:image` are
+  ones. The routes live in `server/src/realtime/clientShell.ts`, and `clientShell.test.ts` checks
+  which path gets which card. Three things this depends on, all easy to undo by accident:
+  `express.static` is mounted with `index: false` (otherwise `/` is answered by the static file and
+  never reaches the handler), the `/r/:code` route is registered *before* the catch-all, and the
+  catch-all is Express 5's `/{*splat}`, not `/*splat`, which doesn't match `/` itself. `og:url`/`og:image` are
   built from `PUBLIC_ORIGIN`, so a domain move needs no code change — but the literals in
   `index.html` are the fallback for anything serving that file directly, so keep them on production.
   The room card is sent `Cache-Control: no-store`: a CDN holding "4 players waiting" for a room that
@@ -235,6 +237,11 @@ of friends.
 - **One Node version, in two places.** `.nvmrc` drives CI (`node-version-file`) and local `nvm use`;
   the Dockerfile's `node:<major>-alpine` can't read it. Bump them together. Production moved
   20 → 24 in November 2026, when 20 was past end of life.
+- **TypeScript is 7, the native compiler** (since v1.4.0). `tsc` is a Go binary from a
+  per-platform optional dependency, statically linked, so it runs on the Alpine build stage too.
+  7.0 has no programmatic API, so a tool that imports `typescript` (typescript-eslint, a webpack
+  loader) won't work with it yet; nothing in the tree does today. Editors need the TypeScript
+  native-preview extension to check with the same compiler as CI.
 - **Dependency install scripts are off.** npm on current Node 24 skips them unless
   `package.json` → `allowScripts` approves the package. The only ones in the tree are esbuild's
   postinstall (three copies), which just verifies a binary that already arrives through esbuild's

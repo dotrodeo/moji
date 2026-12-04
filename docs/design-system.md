@@ -1,8 +1,9 @@
 # Moji design system — "Retro Internet Party"
 
 **Status:** written from the code on 2026-11-17, and the code tidied to match it in v1.2.1. The code
-is the source of truth: tokens live in `packages/client/tailwind.config.ts`, the canvas in
-`packages/client/src/index.css`, and the shared components in `packages/client/src/ui.tsx`. Where
+is the source of truth: tokens live in the `@theme` block of `packages/client/src/index.css`
+(Tailwind 4, so each `--color-*`, `--shadow-*`, `--radius-*` variable is also a utility), the canvas
+further down the same file, and the shared components in `packages/client/src/ui.tsx`. Where
 this document and the code disagree, the code wins, and this file should be fixed.
 
 Places where the code still doesn't follow the system are listed under [Known drift](#known-drift)

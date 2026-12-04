@@ -59,6 +59,16 @@ describe('ranking candidates', () => {
     expect(withNoise[0]!.score).toBeGreaterThan(0);
   });
 
+  it('matches an emoji whether or not it carries a variation selector', () => {
+    // The library writes 🏖️ with U+FE0F; a picker may send it bare, and 🦈 the other way round.
+    const bare = rankCandidates(['\u{1F988}️', '\u{1F3D6}'], all, index);
+    expect(bare[0]!.answer).toBe('Shark Film');
+    expect(bare[0]!.score).toBeCloseTo(
+      rankCandidates(['🦈', '🏖️'], all, index)[0]!.score,
+      10,
+    );
+  });
+
   it('is unmoved by the order the candidates arrive in', () => {
     const forward = rankCandidates(['🚢', '🧊'], all, index).map((c) => c.answer);
     const reverse = rankCandidates(['🚢', '🧊'], [...all].reverse(), index).map((c) => c.answer);

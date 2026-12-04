@@ -27,7 +27,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, State> {
     return (
       <main
         role="alert"
-        className="flex min-h-[100dvh] flex-col items-center justify-center gap-6 p-6 text-center"
+        className="flex min-h-dvh flex-col items-center justify-center gap-6 p-6 text-center"
       >
         <Wordmark />
         <div className="max-w-sm space-y-2">

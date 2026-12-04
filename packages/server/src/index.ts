@@ -6,7 +6,7 @@
 import { createServer } from 'node:http';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import express from 'express';
 import { Server } from 'socket.io';
 import type {
@@ -24,7 +24,7 @@ import { SocketIoBroadcaster } from './realtime/Broadcaster.js';
 import { RoomManager } from './rooms/RoomManager.js';
 import { registerSocketHandlers } from './realtime/handlers.js';
 import { MAX_MESSAGE_BYTES } from './realtime/validate.js';
-import { landingMeta, normalizeRoomCode, renderShell, roomMeta } from './realtime/og.js';
+import { serveClientShell } from './realtime/clientShell.js';
 import { persistCompletedGame } from './persistence.js';
 import { weeklyStats } from './stats.js';
 
@@ -102,31 +102,15 @@ async function main() {
 
   // Serve the built client (production single-container). In dev, Vite serves it.
   if (existsSync(CLIENT_DIST)) {
-    const shellPath = path.join(CLIENT_DIST, 'index.html');
-    const shell = readFileSync(shellPath, 'utf8');
-
-    // `index: false` matters: without it express.static answers `/` with the
-    // raw file and never reaches the handlers below, so the landing page would
-    // ship whatever origin is hard-coded in the shell.
-    app.use(express.static(CLIENT_DIST, { index: false }));
-
-    // A room link is the game's only marketing surface — give the crawler a
-    // card with the live player count on it. Registered BEFORE the catch-all.
-    app.get('/r/:code', (req, res) => {
-      const code = normalizeRoomCode(req.params.code ?? '');
-      const room = code ? store.get(code) : undefined;
-      const players = room
-        ? room.getSnapshot().players.filter((p) => p.role === 'player').length
-        : null;
-      // The count is live and rooms are short-lived, so this must not be cached
-      // anywhere — a CDN holding "4 players waiting" for a room that ended an
-      // hour ago is worse than no card at all.
-      res.set('Cache-Control', 'no-store');
-      res.type('html').send(renderShell(shell, roomMeta(env.publicOrigin, code, players)));
-    });
-
-    app.get('*', (_req, res) => {
-      res.type('html').send(renderShell(shell, landingMeta(env.publicOrigin)));
+    serveClientShell(app, {
+      dir: CLIENT_DIST,
+      publicOrigin: env.publicOrigin,
+      playerCount: (code) => {
+        const room = store.get(code);
+        return room
+          ? room.getSnapshot().players.filter((p) => p.role === 'player').length
+          : null;
+      },
     });
     console.log(`[http] serving client from ${CLIENT_DIST}`);
   } else {

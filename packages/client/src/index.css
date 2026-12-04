@@ -1,6 +1,141 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+/*
+ * "Retro Internet Party" design tokens, documented in docs/design-system.md.
+ * Y2K sticker aesthetic: chunky outlines + hard offset shadows, acid/neon
+ * palette on dark grape-ink. Each token here is a utility: --color-pink is
+ * bg-pink / text-pink / border-pink, --shadow-sticker is shadow-sticker.
+ */
+@theme {
+  --color-ink: #100619;
+  --color-panel: #1a0d2c;
+  --color-panel2: #1d0f30;
+  --color-inset: #120720;
+  --color-outline: #160826;
+  --color-hairline2: #34204e;
+  --color-pink: #ff3da5;
+  --color-pink-light: #ff8fc8;
+  --color-cyan: #29d6ff;
+  --color-cyan-light: #7fe6ff;
+  --color-lime: #bffb4b;
+  --color-gold: #ffd23f;
+  --color-mint: #36e5a0;
+  --color-coral: #ff5468;
+  --color-orange: #ffb02e;
+  --color-paper: #fff1fa;
+  --color-text-2: #d6c6ec;
+  --color-text-3: #c9b8e8;
+  --color-muted: #b79fd4;
+  --color-muted-3: #8a72ab;
+  --color-muted-4: #7c64a0;
+  --color-muted-5: #5a3c78;
+
+  /* Two label styles (docs/design-system.md): the eyebrow, and a smaller caption. */
+  --text-caption: 10px;
+
+  --tracking-eyebrow: 2px;
+  --tracking-caption: 1.5px;
+
+  /* The sticker outline: every sticker (button, tile, avatar, chip) uses it. */
+  --border-width-sticker: 2.5px;
+
+  --font-display:
+    'Bricolage Grotesque', 'Noto Color Emoji', system-ui, sans-serif;
+  --font-sans: 'Space Grotesk', 'Noto Color Emoji', system-ui, sans-serif;
+  --font-mono: 'Space Mono', 'Noto Color Emoji', ui-monospace, monospace;
+
+  --radius-sticker: 16px;
+  --radius-tile: 12px;
+  --radius-card: 20px;
+  --radius-pill: 24px;
+
+  --shadow-sticker-sm: 3px 3px 0 #160826;
+  --shadow-sticker: 4px 4px 0 #160826;
+  --shadow-sticker-lg: 5px 5px 0 #160826;
+  --shadow-sticker-hover: 6px 6px 0 #160826;
+  --shadow-sticker-press: 1px 1px 0 #160826;
+  /* The secondary (outline) button's shadow, in brand pink. */
+  --shadow-sticker-pink: 4px 4px 0 #ff3da5;
+  --shadow-sticker-pink-hover: 6px 6px 0 #ff3da5;
+
+  /* Entry animations use scale only, never opacity: 0, so nothing is ever invisible mid-entry. */
+  --animate-moji-pop: moji-pop 0.38s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  --animate-moji-tilebob: moji-tilebob 0.32s ease-out;
+  --animate-moji-float: moji-float 2.6s ease-in-out infinite;
+  --animate-moji-pulse: moji-pulse 1s infinite;
+  --animate-moji-count: moji-count 0.8s ease-out;
+  --animate-moji-confetti: moji-confetti 2s linear forwards;
+
+  @keyframes moji-pop {
+    0% {
+      transform: scale(0.965);
+    }
+    60% {
+      transform: scale(1.012);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes moji-tilebob {
+    0% {
+      transform: scale(0.6) rotate(-6deg);
+    }
+    60% {
+      transform: scale(1.12) rotate(2deg);
+    }
+    100% {
+      transform: scale(1) rotate(0deg);
+    }
+  }
+  @keyframes moji-float {
+    0%,
+    100% {
+      transform: translateY(-7px);
+    }
+    50% {
+      transform: translateY(7px);
+    }
+  }
+  @keyframes moji-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.06);
+    }
+  }
+  @keyframes moji-count {
+    0% {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+    40% {
+      opacity: 1;
+    }
+    100% {
+      transform: scale(0.8);
+      opacity: 0;
+    }
+  }
+  @keyframes moji-confetti {
+    0% {
+      transform: translateY(-10px) rotate(0deg);
+    }
+    100% {
+      transform: translateY(760px) rotate(560deg);
+    }
+  }
+}
+
+/* Tailwind 4's preflight gives buttons the default cursor; this game's buttons are all actions. */
+@layer base {
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
 
 :root {
   color-scheme: dark;

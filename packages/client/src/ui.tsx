@@ -292,7 +292,7 @@ const FIELD_ROLE = {
  * caller says which role the field plays. Add padding and text size per use.
  */
 export function fieldClass(role: keyof typeof FIELD_ROLE): string {
-  return cn('w-full rounded-tile border-2 bg-inset outline-none disabled:opacity-50', FIELD_ROLE[role]);
+  return cn('w-full rounded-tile border-2 bg-inset outline-hidden disabled:opacity-50', FIELD_ROLE[role]);
 }
 
 /** A bordered panel/card surface. */

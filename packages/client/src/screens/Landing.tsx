@@ -72,7 +72,7 @@ export function Landing({
           <div className="flex justify-center md:justify-start">
             <Wordmark size="lg" />
           </div>
-          <h1 className="font-display text-3xl font-extrabold leading-tight sm:text-5xl">
+          <h1 className="font-display text-3xl font-extrabold leading-tight sm:text-5xl sm:leading-none">
             Say it in emoji.
             <br />
             Guess it first.
