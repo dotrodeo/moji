@@ -1,5 +1,5 @@
 /**
- * Durable Postgres schema (design doc §5). Live room state is NOT here — it
+ * Durable Postgres schema. Live room state is NOT here — it
  * lives in memory (RoomStore) for the MVP. We persist content, completed-game
  * records, moderation, and analytics.
  */

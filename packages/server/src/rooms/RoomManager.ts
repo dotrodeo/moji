@@ -357,6 +357,7 @@ export class RoomManager implements RoomHooks {
 
 function sanitizeName(name: string): string {
   const trimmed = (name ?? '').trim().slice(0, 20);
-  // TODO(moderation §8): run against moderation_blocklist (leetspeak-normalized).
+  // TODO(moderation): names aren't filtered yet. Check them against the
+  // moderation_blocklist table (leetspeak-normalized) before they're shown.
   return trimmed || 'Player';
 }

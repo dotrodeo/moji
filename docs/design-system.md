@@ -1,7 +1,7 @@
 # Moji design system — "Retro Internet Party"
 
-**Status:** reconstructed from the code on 2026-11-17, and the code tidied to match it in v1.2.1. The original design handoff that the code
-cites ("design handoff README", "§sticker treatment") is lost, like the original design doc. The code
+**Status:** reconstructed from the code on 2026-11-17, and the code tidied to match it in v1.2.1. The original design handoff is lost, like
+the original design doc. The code
 is the source of truth: tokens live in `packages/client/tailwind.config.ts`, the canvas in
 `packages/client/src/index.css`, and the shared components in `packages/client/src/ui.tsx`. Where
 this document and the code disagree, the code wins, and this file should be fixed.

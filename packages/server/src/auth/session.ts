@@ -1,5 +1,5 @@
 /**
- * Reconnection session tokens (design doc §4). A signed, stateless token that
+ * Reconnection session tokens. A signed, stateless token that
  * lets a returning socket rebind to its existing player slot. HMAC-signed with
  * SESSION_SECRET; no DB lookup required.
  *

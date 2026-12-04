@@ -1,5 +1,7 @@
 /**
- * Emoji clue validation (design doc Rules + Anti-Cheat §7).
+ * Emoji clue validation: 1–10 well-formed emoji, no plain text or letter-shaped
+ * emoji (so a clue can't spell its answer), and no number emoji when the
+ * answer contains a digit.
  *
  * Enforced on BOTH client (instant UX feedback) and server (authoritative).
  * The custom in-app picker only surfaces allowed emoji, so these checks are a

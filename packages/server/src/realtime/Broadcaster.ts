@@ -1,5 +1,5 @@
 /**
- * Broadcaster seam (design doc §4 / Appendix B). Abstracts "how a message
+ * Broadcaster seam. Abstracts "how a message
  * reaches clients" so cross-node fan-out (Socket.IO Redis adapter) can drop in
  * later. Today it's a thin wrapper over the local Socket.IO server.
  */
