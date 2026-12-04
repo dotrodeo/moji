@@ -63,6 +63,17 @@ export const DEFAULT_BOT_TUNING: BotTuning = {
 
 // ── retrieval index ─────────────────────────────────────────────────────────
 
+/**
+ * The form an emoji is matched in. Variation selectors are dropped because the
+ * same emoji arrives both ways: a keyboard or an older emoji dataset sends 👍
+ * with U+FE0F, the clue library and newer datasets without it. Exact string
+ * matching would treat those as two different emoji and the bot would miss a
+ * clue it knows.
+ */
+export function emojiKey(emoji: string): string {
+  return emoji.replace(/[\uFE0E\uFE0F]/g, '');
+}
+
 export interface EmojiIndex {
   /** answer -> the emoji its clues use, deduped */
   vocabulary: Map<string, Set<string>>;
@@ -82,7 +93,7 @@ export function buildEmojiIndex(entries: BotClueEntry[]): EmojiIndex {
   const df = new Map<string, number>();
 
   for (const entry of entries) {
-    const emoji = new Set(entry.clues.flat());
+    const emoji = new Set(entry.clues.flat().map(emojiKey));
     vocabulary.set(entry.answer, emoji);
     for (const e of emoji) df.set(e, (df.get(e) ?? 0) + 1);
   }
@@ -123,7 +134,7 @@ export function rankCandidates(
   candidates: Iterable<string>,
   index: EmojiIndex,
 ): Candidate[] {
-  const query = new Set(emojis);
+  const query = new Set(emojis.map(emojiKey));
   let queryNorm = 0;
   for (const e of query) queryNorm += (index.idf.get(e) ?? 0) ** 2;
   queryNorm = Math.sqrt(queryNorm);

@@ -32,7 +32,7 @@
     "start": "npm run start --workspace @moji/server"
   },
   "devDependencies": {
-    "concurrently": "^9.1.0",
+    "concurrently": "^10.1.0",
     "drizzle-orm": "^0.45.4",
     "typescript": "^5.6.3",
     "vitest": "^5.1.0"
