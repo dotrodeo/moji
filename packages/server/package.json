@@ -19,7 +19,7 @@
     "express": "^4.21.1",
     "nanoid": "^5.0.9",
     "postgres": "^3.4.5",
-    "socket.io": "^4.8.1"
+    "socket.io": "^4.8.4"
   },
   "devDependencies": {
     "@types/express": "^5.0.0",
