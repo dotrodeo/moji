@@ -237,6 +237,11 @@ of friends.
 - **One Node version, in two places.** `.nvmrc` drives CI (`node-version-file`) and local `nvm use`;
   the Dockerfile's `node:<major>-alpine` can't read it. Bump them together. Production moved
   20 → 24 in November 2026, when 20 was past end of life.
+- **TypeScript is 7, the native compiler** (since v1.4.0). `tsc` is a Go binary from a
+  per-platform optional dependency, statically linked, so it runs on the Alpine build stage too.
+  7.0 has no programmatic API, so a tool that imports `typescript` (typescript-eslint, a webpack
+  loader) won't work with it yet; nothing in the tree does today. Editors need the TypeScript
+  native-preview extension to check with the same compiler as CI.
 - **Dependency install scripts are off.** npm on current Node 24 skips them unless
   `package.json` → `allowScripts` approves the package. The only ones in the tree are esbuild's
   postinstall (three copies), which just verifies a binary that already arrives through esbuild's
