@@ -12,8 +12,6 @@ each other's.
 - [`docs/case-study-brief.md`](docs/case-study-brief.md) — a written-up tour of the project for
   external readers.
 
-The original design doc is lost; `CLAUDE.md` and the code are the record now.
-
 ## How it plays
 
 A host creates a room, everyone joins with a 5-character code or the `/r/CODE` link, and each round
