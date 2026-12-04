@@ -50,7 +50,7 @@ export function PromptAssignment({ view }: { view: RoomView }) {
       <div className="my-5">
         <CategoryBadge view={view} />
       </div>
-      <h1 className="font-display text-5xl font-extrabold leading-tight sm:text-7xl">
+      <h1 className="font-display text-5xl font-extrabold leading-tight sm:text-7xl sm:leading-none">
         {view.yourPrompt}
       </h1>
       <p className="mt-5 text-muted">Memorize it. Don't say it. Build your clue 🤫</p>

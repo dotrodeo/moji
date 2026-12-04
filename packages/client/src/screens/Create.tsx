@@ -101,12 +101,12 @@ export function ClueScreen({ game, view }: { game: GameClient; view: RoomView })
         <div className="space-y-3">
           <div
             className={cn(
-              'min-h-[7.5rem] rounded-card border-[3px] border-dashed p-3 transition-colors',
+              'min-h-30 rounded-card border-[3px] border-dashed p-3 transition-colors',
               emojis.length > 0 ? 'border-mint' : 'border-hairline2',
             )}
           >
             {emojis.length === 0 ? (
-              <div className="flex h-full min-h-[6rem] items-center justify-center text-center text-muted">
+              <div className="flex h-full min-h-24 items-center justify-center text-center text-muted">
                 tap emoji below to build your clue… (up to {MAX_EMOJIS})
               </div>
             ) : (
@@ -139,7 +139,7 @@ export function ClueScreen({ game, view }: { game: GameClient; view: RoomView })
               onChange={(e) => setQuery(e.target.value)}
               placeholder="search all emoji… (lion, pizza, heart)"
               aria-label="Search emoji"
-              className="w-full bg-transparent outline-none placeholder:text-muted-4"
+              className="w-full bg-transparent outline-hidden placeholder:text-muted-4"
             />
           </div>
           <div className="flex flex-wrap gap-1.5">

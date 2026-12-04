@@ -93,7 +93,7 @@ function ChatRecap({ messages }: { messages: ChatMessage[] }) {
           >
             <span className="text-base leading-tight">{m.avatar}</span>
             <span className="font-semibold text-cyan">{m.playerName}</span>
-            <span className="flex-1 break-words text-text-2">{m.text}</span>
+            <span className="flex-1 wrap-break-word text-text-2">{m.text}</span>
           </div>
         ))}
       </div>

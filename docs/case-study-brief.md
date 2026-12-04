@@ -232,7 +232,7 @@ bot was a legal player before anyone wrote one.
   whole emojibase set through that same validator, so disallowed emoji can't be offered in the first
   place.
 - **The design language has a name.** "Retro Internet Party" — Y2K sticker aesthetic, chunky
-  outlines, hard offset shadows, acid/neon on dark grape-ink. Tokenized in `tailwind.config.ts`.
+  outlines, hard offset shadows, acid/neon on dark grape-ink. Tokenized in the Tailwind `@theme` block in `index.css`.
   Entry animations use scale only, never opacity, per the design handoff.
 
 ## 7. Suggested case-study shape

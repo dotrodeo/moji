@@ -21,7 +21,7 @@ export function GuessScreen({ game, view }: { game: GameClient; view: RoomView }
   const solved = !!clue.yourSolve;
 
   return (
-    <div className="mx-auto flex h-[100dvh] max-w-7xl flex-col gap-4 px-4 py-4 lg:grid lg:grid-cols-[236px_1fr_372px]">
+    <div className="mx-auto flex h-dvh max-w-7xl flex-col gap-4 px-4 py-4 lg:grid lg:grid-cols-[236px_1fr_372px]">
       {/* Live scores rail (desktop) */}
       <aside className="hidden self-start lg:block">
         <Eyebrow className="mb-2">Live Scores</Eyebrow>
@@ -380,7 +380,7 @@ function ChatRow({ message, mine }: { message: ChatMessage; mine: boolean }) {
       <span className={cn('font-semibold', mine ? 'text-gold' : 'text-cyan')}>
         {message.playerName}
       </span>
-      <span className="flex-1 break-words text-text-2">{message.text}</span>
+      <span className="flex-1 wrap-break-word text-text-2">{message.text}</span>
     </div>
   );
 }
