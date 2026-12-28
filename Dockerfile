@@ -17,6 +17,9 @@ RUN npm run build
 
 # Drop devDependencies so only runtime deps ship in the final image.
 RUN npm prune --omit=dev
+# npm hoists the server's dependencies to the root today, but can nest one here
+# when versions conflict. Make sure the folder exists so it can always ship.
+RUN mkdir -p packages/server/node_modules
 
 # ── Runtime stage: single process serves API + built client ──
 FROM node:24-alpine AS runner
@@ -31,6 +34,7 @@ COPY --from=builder /app/package.json ./package.json
 COPY --from=builder /app/packages/shared/package.json ./packages/shared/package.json
 COPY --from=builder /app/packages/shared/dist ./packages/shared/dist
 COPY --from=builder /app/packages/server/package.json ./packages/server/package.json
+COPY --from=builder /app/packages/server/node_modules ./packages/server/node_modules
 COPY --from=builder /app/packages/server/dist ./packages/server/dist
 # Migration SQL must ship so the server can auto-migrate on boot (see
 # db/bootstrap.ts). drizzle-orm's migrator is a runtime dep; drizzle-kit is not.

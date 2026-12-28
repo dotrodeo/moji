@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { registerSocketHandlers, replyVia } from './handlers.js';
+import { COMMANDS_PER_10_S, registerSocketHandlers, replyVia } from './handlers.js';
 import { RoomManager } from '../rooms/RoomManager.js';
 import { InMemoryRoomStore } from '../rooms/RoomStore.js';
 import type { Broadcaster } from './Broadcaster.js';
@@ -174,6 +174,18 @@ describe('socket handlers validate payloads at the boundary', () => {
     const results = Array.from({ length: 12 }, () => join(emit, { displayName: 'Spammer' }).ok);
     expect(results.filter(Boolean)).toHaveLength(10);
     expect(results.at(-1)).toBe(false);
+  });
+
+  it('limits how fast one socket can make the room push state to everyone', () => {
+    const { emit } = connect();
+    join(emit, { displayName: 'Spammer' });
+    const replies = Array.from({ length: COMMANDS_PER_10_S + 5 }, (_, i) => {
+      const ack = vi.fn();
+      emit('player:ready', i % 2 === 0, ack);
+      return ack.mock.calls[0]?.[0];
+    });
+    expect(replies.filter((r) => r.ok)).toHaveLength(COMMANDS_PER_10_S);
+    expect(replies.at(-1)).toEqual({ ok: false, error: 'Slow down a little.' });
   });
 
   it('leaves the old broadcast channel when a socket joins another room', () => {

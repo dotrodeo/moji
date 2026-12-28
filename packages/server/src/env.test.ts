@@ -6,9 +6,12 @@ describe('env', () => {
     vi.resetModules();
   });
 
-  it('refuses to start in production with the default session secret', async () => {
+  it.each([
+    'dev-insecure-secret-change-me', // the fallback in env.ts and docker-compose.yml
+    'change-me-to-a-long-random-string', // .env.example, copied and never edited
+  ])('refuses to start in production with the published secret %s', async (secret) => {
     vi.stubEnv('NODE_ENV', 'production');
-    vi.stubEnv('SESSION_SECRET', 'dev-insecure-secret-change-me');
+    vi.stubEnv('SESSION_SECRET', secret);
     vi.resetModules();
     await expect(import('./env.js')).rejects.toThrow(/real secret in production/);
   });
