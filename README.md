@@ -88,10 +88,12 @@ Only completed-game records and the landing-page counter need the database.
 ## Production-style run (single container)
 
 Set a real `SESSION_SECRET` in `.env` first: the container runs with `NODE_ENV=production`, and in
-production the server refuses to start with the built-in default (session tokens are signed with it).
+production the server refuses to start with the built-in default (session tokens are signed with it)
+or the placeholder from `.env.example`. `openssl rand -hex 32` makes a good one.
 
 ```bash
-docker compose up --build moji   # builds client + server into one image, serves 127.0.0.1:3000
+docker compose build --pull moji  # --pull: also take the latest patched Node base image
+docker compose up moji            # builds client + server into one image, serves 127.0.0.1:3000
 ```
 
 The app port is published on `127.0.0.1` only; the public path in is the tunnel below. The image runs

@@ -10,7 +10,7 @@ import path from 'node:path';
 import type { Server } from 'node:http';
 import express from 'express';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { serveClientShell } from './clientShell.js';
+import { ROOM_CARDS_PER_MINUTE, serveClientShell } from './clientShell.js';
 
 const SHELL = `<!doctype html>
 <html lang="en">
@@ -82,6 +82,16 @@ describe('serveClientShell', () => {
     const html = await (await get('/r/ZZZZZ')).text();
     expect(html).not.toContain('Join room');
     expect(html).toContain(`content="${ORIGIN}/r/ZZZZZ"`);
+  });
+
+  it('stops saying which rooms are live to a client walking codes', async () => {
+    const from = (ip: string) =>
+      fetch(`${base}/r/KCBX8`, { headers: { 'cf-connecting-ip': ip } }).then((r) => r.text());
+    for (let i = 0; i < ROOM_CARDS_PER_MINUTE; i++) {
+      expect(await from('203.0.113.7')).toContain('3 players waiting.');
+    }
+    expect(await from('203.0.113.7')).not.toContain('Join room');
+    expect(await from('203.0.113.8')).toContain('3 players waiting.');
   });
 
   it('serves built assets as files', async () => {

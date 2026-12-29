@@ -21,7 +21,7 @@ import type {
 } from '@moji/shared';
 import type { RoomManager } from '../rooms/RoomManager.js';
 import type { Room } from '../rooms/Room.js';
-import { RateLimiter } from './rateLimit.js';
+import { RateLimiter, clientNetwork, cloudflareIp } from './rateLimit.js';
 import {
   parseChat,
   parseClue,
@@ -35,6 +35,12 @@ import {
 const JOINS_PER_MINUTE = 30;
 /** New rooms (party or solo) per client per 10 minutes. */
 const ROOM_CREATES_PER_10_MIN = 10;
+/**
+ * In-room commands per socket per 10 seconds. Most of them push the whole room
+ * state to every seat, so one client looping `player:ready` is multiplied by up
+ * to 20. Far above what tapping through the lobby or racing guesses can reach.
+ */
+export const COMMANDS_PER_10_S = 100;
 
 /**
  * Who a socket is, for rate limiting. Production sits behind a Cloudflare
@@ -48,14 +54,13 @@ const ROOM_CREATES_PER_10_MIN = 10;
  */
 let loggedKeySource: string | null = null;
 function clientKey(socket: AppSocket): string {
-  const header = socket.handshake.headers['cf-connecting-ip'];
-  const ip = Array.isArray(header) ? header[0] : header;
+  const ip = cloudflareIp(socket.handshake.headers);
   const source = ip ? 'cf-connecting-ip' : 'socket address';
   if (loggedKeySource !== source) {
     loggedKeySource = source;
     console.log(`[socket] rate limits keyed by ${source}`);
   }
-  return ip || socket.handshake.address || 'unknown';
+  return clientNetwork(ip || socket.handshake.address || 'unknown');
 }
 
 type Io = Server<ClientToServerEvents, ServerToClientEvents, InterServerEvents, SocketData>;
@@ -116,6 +121,13 @@ export function registerSocketHandlers(io: Io, manager: RoomManager): void {
   };
 
   io.on('connection', (socket: AppSocket) => {
+    const commandLimiter = new RateLimiter(COMMANDS_PER_10_S, 10_000);
+    /** Every in-room command goes through here, so none can skip the limit. */
+    const command = <T>(fn: (room: Room, playerId: string) => T): T => {
+      if (!commandLimiter.allow(socket.id)) throw new Error('Slow down a little.');
+      return manager.command(socket.id, fn);
+    };
+
     socket.on('room:join', (payload, ack) => {
       let joined: Room | undefined;
       handle(
@@ -143,49 +155,49 @@ export function registerSocketHandlers(io: Io, manager: RoomManager): void {
     });
 
     socket.on('room:configure', (payload, ack) =>
-      handle(ack, () => manager.command(socket.id, (room, pid) => room.configure(pid, parseConfigure(payload)))),
+      handle(ack, () => command((room, pid) => room.configure(pid, parseConfigure(payload)))),
     );
 
     socket.on('player:ready', (ready, ack) =>
-      handle(ack, () => manager.command(socket.id, (room, pid) => room.setReady(pid, parseReady(ready)))),
+      handle(ack, () => command((room, pid) => room.setReady(pid, parseReady(ready)))),
     );
 
     socket.on('game:start', (ack) =>
-      handle(ack, () => manager.command(socket.id, (room, pid) => room.start(pid))),
+      handle(ack, () => command((room, pid) => room.start(pid))),
     );
 
     socket.on('clue:reshuffle', (ack) =>
-      handle(ack, () => manager.command(socket.id, (room, pid) => room.reshufflePrompt(pid))),
+      handle(ack, () => command((room, pid) => room.reshufflePrompt(pid))),
     );
 
     socket.on('clue:submit', (payload, ack) =>
       handle(ack, () =>
-        manager.command(socket.id, (room, pid) => room.submitClue(pid, parseClue(payload).emojis)),
+        command((room, pid) => room.submitClue(pid, parseClue(payload).emojis)),
       ),
     );
 
     socket.on('guess:submit', (payload, ack) =>
       handle(ack, () =>
-        manager.command(socket.id, (room, pid) => room.submitGuess(pid, parseGuess(payload).text)),
+        command((room, pid) => room.submitGuess(pid, parseGuess(payload).text)),
       ),
     );
 
     socket.on('clue:bump', (ack) =>
-      handle(ack, () => manager.command(socket.id, (room, pid) => room.bumpClue(pid))),
+      handle(ack, () => command((room, pid) => room.bumpClue(pid))),
     );
 
     socket.on('clue:chat', (payload, ack) =>
       handle(ack, () =>
-        manager.command(socket.id, (room, pid) => room.sendClueChat(pid, parseChat(payload).text)),
+        command((room, pid) => room.sendClueChat(pid, parseChat(payload).text)),
       ),
     );
 
     socket.on('host:skip', (ack) =>
-      handle(ack, () => manager.command(socket.id, (room, pid) => room.hostSkip(pid))),
+      handle(ack, () => command((room, pid) => room.hostSkip(pid))),
     );
 
     socket.on('host:next', (ack) =>
-      handle(ack, () => manager.command(socket.id, (room, pid) => room.hostNext(pid))),
+      handle(ack, () => command((room, pid) => room.hostNext(pid))),
     );
 
     socket.on('room:leave', (ack) =>

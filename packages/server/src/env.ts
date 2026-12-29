@@ -11,6 +11,9 @@ function required(name: string, fallback?: string): string {
 /** The fallback only exists so local dev works out of the box. */
 export const DEFAULT_SESSION_SECRET = 'dev-insecure-secret-change-me';
 
+/** Every secret written down in this public repo: the fallback and .env.example's. */
+const PUBLISHED_SECRETS = [DEFAULT_SESSION_SECRET, 'change-me-to-a-long-random-string'];
+
 export const env = {
   nodeEnv: process.env.NODE_ENV ?? 'development',
   isProd: process.env.NODE_ENV === 'production',
@@ -29,8 +32,8 @@ export const env = {
 };
 
 // Sessions are signed with this secret and player ids are visible to everyone
-// in a room, so with the public default anyone could forge another player's
+// in a room, so with a published value anyone could forge another player's
 // token, rejoin as them and read their answer. Refuse to run that way.
-if (env.isProd && env.sessionSecret === DEFAULT_SESSION_SECRET) {
+if (env.isProd && PUBLISHED_SECRETS.includes(env.sessionSecret)) {
   throw new Error('SESSION_SECRET must be set to a real secret in production.');
 }

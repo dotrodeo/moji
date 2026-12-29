@@ -21,7 +21,10 @@ Break these only on purpose.
 - **Capacity is bounded on purpose.** A room seats 12 players and 8 spectators (`Room.ts`), the
   process holds at most 300 rooms (`RoomManager.MAX_ROOMS`), rooms with no player action for an
   hour are swept, and a client may join 30 times a minute and create 10 rooms per 10 minutes
-  (`handlers.ts`). Clients are told apart by `cf-connecting-ip`, which only works because
+  (`handlers.ts`). A socket may send 100 in-room commands per 10 seconds, since most of them push
+  state to every seat, and `/r/:code` stops revealing whether a room is live after 60 lookups a
+  minute, so it can't be used to walk codes around the join limit. Clients are told apart by
+  `cf-connecting-ip` (IPv6 by its /64, which is what one client controls), which only works because
   production is reachable solely through the Cloudflare Tunnel. The server logs which key source
   it is using: if production ever logs `socket address`, every visitor shares one limit. One
   socket is one player: joining elsewhere removes the socket's previous seat (after the new join
@@ -256,10 +259,6 @@ of friends.
   `@esbuild-kit/*` → `esbuild` chain. The esbuild advisory covers its dev server, which drizzle-kit
   never starts, and drizzle-kit is a dev-only tool run by hand. npm's suggested "fix" is a downgrade
   to drizzle-kit 0.18. Revisit when drizzle-kit 1.0 is stable. `npm audit --omit=dev` must stay at 0.
-- **`ws` is pinned by an npm override** (`package.json` → `overrides`, since v1.3.0).
-  `engine.io-client` 6.6.8, the latest, still asks for `ws ~8.21`, which carries a high-severity
-  advisory fixed in 8.22.3; the override lifts the whole tree to the patched line. Drop it once
-  `engine.io-client` widens its range (`npm ls ws` stays clean without it).
 - **Every production deploy is a release.**
   1. Bump `version` in the root `package.json` in the PR (semver), using `npm version X.Y.Z
      --no-git-tag-version --workspaces=false` so the lockfile follows.
@@ -270,5 +269,7 @@ of friends.
      moji-moji:latest && docker compose up -d --no-deps moji`. Keep the last three version images.
 
   Nothing reads the version at runtime, so a bump alone doesn't need a rebuild.
-- **Deploying** is a rebuild of the one image (see `README.md`). Live room state is in memory, so
-  recreating the `moji` container ends games in progress: check nobody is playing first.
+- **Deploying** is a rebuild of the one image (see `README.md`). Build with `--pull`: without it
+  Docker reuses the cached `node:24-alpine`, and Node security releases never reach production.
+  Live room state is in memory, so recreating the `moji` container ends games in progress: check
+  nobody is playing first.
